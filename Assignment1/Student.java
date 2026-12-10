@@ -4,7 +4,8 @@
     Email : 692115030@cmu.ac.th
 */
 
-package Assignment1;
+// package Assignment1;
+
 
 public class Student {
 
@@ -30,5 +31,6 @@ public class Student {
     public String getLastName(){
         return lastName;
     }
+
 
 }
