@@ -77,7 +77,7 @@ public class P1 {
 
         switch (args[0]) {
             case "-n":
-               
+                sortByStudentID(students);
                 showStudent(students);
                 break;
 
@@ -107,7 +107,20 @@ public class P1 {
         }
     }
 
+    public static void sortByStudentID(Vector<Student> students) {
+        for (int i = 0; i < students.size(); i++) {
+            for (int j = 0; j < students.size() - i - 1; j++) {
+                Student left = students.get(j);
+                Student right = students.get(j + 1);
 
+                if (Long.parseLong(left.getStudentID())
+                        > Long.parseLong(right.getStudentID())) {
+                    students.set(j, right);
+                    students.set(j + 1, left);
+                }
+            }
+        }
+    }
 
     public static void sortByFirstName(Vector<Student> students){
         for(int i = 0; i < students.size(); i++){
