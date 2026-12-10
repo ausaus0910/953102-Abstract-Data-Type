@@ -87,7 +87,15 @@ public class P1 {
                 break;
 
             case "-f":
-
+                sortByFirstName(students);
+                for(int i = 0; i < students.size(); i++){
+                    Student student = students.get(i); // get each student info per index in the loop 
+                    System.out.printf("%s %s %s%n",
+                        student.getStudentID(), 
+                        student.getFirstName(), 
+                        student.getLastName()
+                    );
+                }
                 break;
             
             case "-l": 
@@ -99,5 +107,24 @@ public class P1 {
         }
     }
 
-    
+
+    public static void sortByFirstName(Vector<Student> students){
+        for(int i = 0; i < students.size(); i++){
+            for(int j = 0; j < students.size() - i - 1 ; j++){
+                
+                Student left = students.get(j);
+                Student right = students.get(j+1);
+
+                if(left.getFirstName()
+                    .compareTo(right.getFirstName()) 
+                    > 0){
+                    Student temp = left;
+                    students.set(j, right);
+                    students.set(j+1, left);
+                }
+            }
+        }
+    }    
+
+
 }
