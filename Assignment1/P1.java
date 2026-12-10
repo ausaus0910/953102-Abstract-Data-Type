@@ -49,6 +49,7 @@ public class P1 {
                         int index = Integer.parseInt(tokenizer.nextToken().trim());
                         // System.out.print("Index " + index);
                         
+                        
                         // Student ID
                         if(tokenizer.hasMoreTokens()){
                             String studentID = tokenizer.nextToken().trim();
@@ -76,26 +77,12 @@ public class P1 {
 
         switch (args[0]) {
             case "-n":
-                for(int i = 0; i < students.size(); i++){
-                    Student student = students.get(i); // get each student info per index in the loop 
-                    System.out.printf("%s %s %s%n",
-                        student.getStudentID(), 
-                        student.getFirstName(), 
-                        student.getLastName()
-                    );
-                }
+                showStudent(students);
                 break;
 
             case "-f":
                 sortByFirstName(students);
-                for(int i = 0; i < students.size(); i++){
-                    Student student = students.get(i); // get each student info per index in the loop 
-                    System.out.printf("%s %s %s%n",
-                        student.getStudentID(), 
-                        student.getFirstName(), 
-                        student.getLastName()
-                    );
-                }
+                showStudent(students);
                 break;
             
             case "-l": 
@@ -107,6 +94,16 @@ public class P1 {
         }
     }
 
+    public static void showStudent(Vector<Student> students){
+        for(int i = 0; i < students.size(); i++){
+            Student student = students.get(i); // get each student info per index in the loop 
+            System.out.printf("%s %s %s%n",
+                student.getStudentID(), 
+                student.getFirstName(), 
+                student.getLastName()
+            );
+        }
+    }
 
     public static void sortByFirstName(Vector<Student> students){
         for(int i = 0; i < students.size(); i++){
@@ -118,7 +115,7 @@ public class P1 {
                 if(left.getFirstName()
                     .compareTo(right.getFirstName()) 
                     > 0){
-                    Student temp = left;
+                    // Student temp = left;
                     students.set(j, right);
                     students.set(j+1, left);
                 }
