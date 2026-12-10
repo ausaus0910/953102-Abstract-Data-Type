@@ -77,6 +77,7 @@ public class P1 {
 
         switch (args[0]) {
             case "-n":
+               
                 showStudent(students);
                 break;
 
@@ -86,7 +87,8 @@ public class P1 {
                 break;
             
             case "-l": 
-
+                sortByLastName(students);
+                showStudent(students);
                 break;
         
             default:
@@ -105,6 +107,8 @@ public class P1 {
         }
     }
 
+
+
     public static void sortByFirstName(Vector<Student> students){
         for(int i = 0; i < students.size(); i++){
             for(int j = 0; j < students.size() - i - 1 ; j++){
@@ -114,6 +118,24 @@ public class P1 {
 
                 if(left.getFirstName()
                     .compareTo(right.getFirstName()) 
+                    > 0){
+                    // Student temp = left;
+                    students.set(j, right);
+                    students.set(j+1, left);
+                }
+            }
+        }
+    }    
+
+    public static void sortByLastName(Vector<Student> students){
+        for(int i = 0; i < students.size(); i++){
+            for(int j = 0; j < students.size() - i - 1 ; j++){
+                
+                Student left = students.get(j);
+                Student right = students.get(j+1);
+
+                if(left.getLastName()
+                    .compareTo(right.getLastName()) 
                     > 0){
                     // Student temp = left;
                     students.set(j, right);
